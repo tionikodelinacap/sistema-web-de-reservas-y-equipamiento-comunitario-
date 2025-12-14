@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Reservar Sala{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<div class="max-w-3xl mx-auto bg-white p-6 shadow rounded">
+
+    <h1 class="text-2xl font-bold mb-4">
+        Reservar sala: {{ sala.nombre }}
+    </h1>
+
+    <form action="/salas/{{ sala.id }}/reservar/continuar" method="POST">
+
+        <!-- Fecha -->
+        <label class="font-semibold block mb-1">
+            Seleccione una fecha
+        </label>
+
+        <input
+            type="text"
+            id="fecha"
+            name="fecha"
+            class="border p-2 rounded w-full mb-6"
+            placeholder="Seleccione una fecha"
+            required
+        >
+
+        <h2 class="text-xl font-semibold mb-2">
+            Seleccione un bloque horario
+        </h2>
+
+        <div id="bloques" class="grid grid-cols-1 gap-3">
+            {% for bloque in bloques %}
+                <label 
+                    class="border p-3 rounded cursor-pointer flex items-center gap-3 hover:bg-gray-50 bloque"
+                    data-bloque="{{ bloque.id }}"
+                >
+                    <input type="radio" name="bloque_id" value="{{ bloque.id }}">
+                    <span class="font-medium">{{ bloque.inicio }} - {{ bloque.fin }}</span>
+                </label>
+            {% endfor %}
+        </div>
+
+
+        <button class="mt-6 bg-blue-600 text-white px-4 py-2 rounded">
+            Continuar
+        </button>
+
+    </form>
+</div>
+
+<!-- Flatpickr -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+
+<script>
+flatpickr("#fecha", {
+    dateFormat: "Y-m-d",
+    minDate: "today",
+    disableMobile: true,
+    onChange: function(selectedDates, dateStr) {
+        actualizarBloques(dateStr);
+    }
+});
+
+function actualizarBloques(fecha) {
+    fetch(`/salas/{{ sala.id }}/bloques_ocupados?fecha=${fecha}`)
+        .then(res => res.json())
+        .then(data => {
+            const bloquesOcupados = data.bloques;
+
+            document.querySelectorAll(".bloque").forEach(bloque => {
+                const id = parseInt(bloque.dataset.bloque);
+                const input = bloque.querySelector("input");
+
+                if (bloquesOcupados.includes(id)) {
+                    bloque.classList.add("hidden");
+                    input.checked = false;
+                } else {
+                    bloque.classList.remove("hidden");
+                }
+            });
+        });
+}
+</script>
+{% endblock %}

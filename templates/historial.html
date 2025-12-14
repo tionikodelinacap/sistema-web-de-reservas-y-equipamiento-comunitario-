@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Historial de Reservas{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto py-8">
+
+    <h1 class="text-3xl font-bold mb-6">Historial de Reservas</h1>
+
+    {% if reservas %}
+        <div class="bg-white shadow rounded overflow-hidden">
+
+            <table class="w-full text-left">
+                <thead class="bg-gray-200">
+                    <tr>
+                        <th class="p-3">Sala</th>
+                        <th class="p-3">Fecha</th>
+                        <th class="p-3">Horario</th>
+                        <th class="p-3">Estado</th>
+                        <th class="p-3">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in reservas %}
+                        <tr class="border-b">
+                            <td class="p-3">{{ r.sala }}</td>
+                            <td class="p-3">{{ r.fecha }}</td>
+                            <td class="p-3">{{ r.hora_inicio }} - {{ r.hora_fin }}</td>
+
+                            <td class="p-3 capitalize">
+                                {% if r.estado == 'confirmada' %}
+                                    <span class="text-green-600 font-bold">{{ r.estado }}</span>
+                                {% elif r.estado == 'cancelada' %}
+                                    <span class="text-red-600 font-bold">{{ r.estado }}</span>
+                                {% else %}
+                                    <span class="text-gray-600 font-bold">{{ r.estado }}</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="p-3">
+                                <a href="/reservas/{{ r.id }}/confirmacion"
+                                   class="text-blue-600 underline font-semibold">
+                                   Ver
+                                </a>
+                            </td>
+
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    {% else %}
+        <p class="text-gray-700 text-lg">No tienes reservas anteriores.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

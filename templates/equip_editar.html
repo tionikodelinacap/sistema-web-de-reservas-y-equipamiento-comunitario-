@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Editar Equipamiento{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 shadow rounded">
+
+    <h1 class="text-2xl font-bold mb-6">Editar Equipamiento</h1>
+
+    <form method="POST">
+
+        <label class="block mb-3">
+            <span class="font-semibold">Nombre</span>
+            <input type="text" name="nombre" value="{{ item.nombre }}" required
+                   class="border p-2 w-full rounded">
+        </label>
+
+        <label class="block mb-3">
+            <span class="font-semibold">Descripción</span>
+            <textarea name="descripcion" class="border p-2 w-full rounded">{{ item.descripcion }}</textarea>
+        </label>
+
+        <label class="block mb-3">
+            <span class="font-semibold">Cantidad total</span>
+            <input type="number" name="cantidad_total" min="0"
+                   value="{{ item.cantidad_total }}" required
+                   class="border p-2 w-full rounded">
+        </label>
+
+        <button class="bg-green-600 text-white px-4 py-2 rounded">
+            Guardar Cambios
+        </button>
+
+    </form>
+
+</div>
+{% endblock %}

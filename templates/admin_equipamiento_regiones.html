@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Equipamiento por Región{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto py-8">
+
+  <h1 class="text-3xl font-bold mb-6">Equipamiento por Región</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {% for r in regiones %}
+      <a href="/admin/equipamiento/region/{{ r.id }}"
+         class="bg-white p-6 shadow rounded hover:bg-blue-50">
+        <h2 class="text-xl font-semibold">{{ r.nombre }}</h2>
+      </a>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

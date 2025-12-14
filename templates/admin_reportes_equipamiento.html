@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Reporte de Uso de Equipamiento{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto bg-white p-8 shadow rounded">
+
+    <h1 class="text-3xl font-bold mb-6">📊 Reporte de Uso de Equipamiento</h1>
+
+    <!-- TOP 3 -->
+    <h2 class="text-xl font-semibold mb-4">Top 3 equipamientos más usados</h2>
+
+    {% if top3 %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+            {% for item in top3 %}
+            <div class="p-4 bg-blue-50 border rounded shadow-sm">
+                <h3 class="font-bold text-lg">{{ item.nombre }}</h3>
+                <p class="text-gray-700">Total usado: <strong>{{ item.total_usado }}</strong></p>
+            </div>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <p class="text-gray-600">Aún no hay datos de uso.</p>
+    {% endif %}
+
+    <hr class="my-8">
+
+    <!-- DONUT CHART -->
+    <h2 class="text-xl font-semibold mb-4">Gráfico de Uso Total</h2>
+    <canvas id="donutChart" width="400" height="400"></canvas>
+
+</div>
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const donutData = JSON.parse(`{{ donut_data | tojson | safe }}`);
+    console.log("DATA:", donutData);
+</script>
+<script>
+    const ctx = document.getElementById("donutChart").getContext("2d");
+
+    // Extraer labels y valores
+    const labels = donutData.map(item => item.nombre);
+    const values = donutData.map(item => item.total_usado);
+
+    new Chart(ctx, {
+        type: "doughnut",
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: "bottom" }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

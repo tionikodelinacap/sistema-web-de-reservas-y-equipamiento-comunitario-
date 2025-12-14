@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Confirmar Reserva{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 shadow rounded">
+
+    <h1 class="text-2xl font-bold mb-4 text-blue-700">Confirmación de Reserva</h1>
+
+    <div class="bg-gray-100 p-4 rounded mb-6">
+        <p><strong>Sala:</strong> {{ sala.nombre }}</p>
+        <p><strong>Fecha:</strong> {{ fecha }}</p>
+        <p><strong>Horario:</strong> {{ hora_inicio }} - {{ hora_fin }}</p>
+    </div>
+
+    <h2 class="text-xl font-semibold mb-4">Equipamiento disponible</h2>
+
+    <form action="/reservas/guardar" method="POST">
+
+        <!-- Campos ocultos -->
+        <input type="hidden" name="sala_id" value="{{ sala.id }}">
+        <input type="hidden" name="fecha" value="{{ fecha }}">
+        <input type="hidden" name="hora_inicio" value="{{ hora_inicio }}">
+        <input type="hidden" name="hora_fin" value="{{ hora_fin }}">
+        <input type="hidden" name="bloque_id" value="{{ bloque_id }}">
+
+        <div class="space-y-4">
+            {% for item in equipamiento %}
+            <div class="border p-4 rounded shadow-sm">
+                <div class="flex justify-between">
+                    <p class="font-bold">{{ item.nombre }}</p>
+                    <p class="text-sm text-gray-600">
+                        Disponible: 
+                        <span class="font-semibold">{{ item.disponible }}</span> / {{ item.cantidad_total }}
+                    </p>
+                </div>
+
+                {% if item.disponible > 0 %}
+                    <input 
+                        type="number"
+                        name="eq_{{ item.id }}"
+                        min="0"
+                        max="{{ item.disponible }}"
+                        value="0"
+                        class="mt-2 w-24 border p-2 rounded"
+                    >
+                {% else %}
+                    <p class="text-red-600 text-sm font-semibold mt-2">No disponible</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <button class="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded">
+            Confirmar Reserva
+        </button>
+
+    </form>
+
+</div>
+{% endblock %}

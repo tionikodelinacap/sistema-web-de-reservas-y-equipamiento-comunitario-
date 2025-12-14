@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ReservWeb{% endblock %}</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Flatpickr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+  <!-- CSS propio -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+<nav class="bg-white shadow py-4">
+  <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
+
+    <!-- LOGO -->
+    <a href="{{ url_for('index') }}" class="font-bold text-xl text-blue-600">
+      ReservWeb
+    </a>
+
+    <!-- MENÚ -->
+    <div class="space-x-6 text-gray-700 font-medium">
+
+      {% if session.get('user_id') %}
+
+        {% if session.get('rol') == 'admin' %}
+          <a href="{{ url_for('admin_dashboard') }}" class="hover:text-blue-600">
+            Panel Admin
+          </a>
+          <a href="{{ url_for('logout') }}" class="hover:text-blue-600">
+            Cerrar sesión
+          </a>
+
+        {% else %}
+          <a href="{{ url_for('reservar_region') }}" class="hover:text-blue-600">
+            Reservar Sala
+          </a>
+          <a href="{{ url_for('usuario_dashboard') }}" class="hover:text-blue-600">
+            Mis Reservas
+          </a>
+          <a href="{{ url_for('perfil') }}" class="hover:text-blue-600">
+            Perfil
+          </a>
+          <a href="{{ url_for('logout') }}" class="hover:text-blue-600">
+            Cerrar sesión
+          </a>
+        {% endif %}
+
+      {% else %}
+        <a href="{{ url_for('login') }}" class="hover:text-blue-600">
+          Iniciar sesión
+        </a>
+        <a href="{{ url_for('registro') }}" class="hover:text-blue-600">
+          Registrarse
+        </a>
+      {% endif %}
+
+    </div>
+
+  </div>
+</nav>
+
+  <!-- FLASH MESSAGES -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="max-w-4xl mx-auto mt-4 px-4">
+        {% for category, message in messages %}
+          <div class="mb-3 p-4 rounded text-white
+              {% if category == 'success' %} bg-green-600
+              {% elif category == 'error' %} bg-red-600
+              {% else %} bg-blue-600 {% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- CONTENIDO -->
+  <main class="flex-grow pt-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 py-10 mt-12">
+  <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+
+    <!-- INFO -->
+    <div>
+      <h3 class="text-white font-semibold mb-3">ReservWeb</h3>
+      <p>
+        Plataforma web para la gestión de reservas de salas y equipamiento,
+        orientada a centros comunitarios, instituciones y organizaciones.
+      </p>
+    </div>
+
+    <!-- ENLACES -->
+    <div>
+      <h3 class="text-white font-semibold mb-3">Enlaces</h3>
+      <ul class="space-y-2">
+        <li><a href="{{ url_for('index') }}" class="hover:text-white">Inicio</a></li>
+        <li><a href="{{ url_for('login') }}" class="hover:text-white">Iniciar sesión</a></li>
+        <li><a href="{{ url_for('registro') }}" class="hover:text-white">Registrarse</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACTO -->
+    <div>
+      <h3 class="text-white font-semibold mb-3">Contacto</h3>
+      <p>Email: soporte@reservweb.cl</p>
+      <p>Horario: Lun a Vie 08:00 - 18:00</p>
+    </div>
+
+  </div>
+
+  <div class="text-center text-xs text-gray-400 mt-8">
+    © 2025 ReservWeb — Sistema de reservas de salas y equipamiento
+  </div>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Horarios de {{ sala.nombre }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-8">
+
+    <h1 class="text-3xl font-bold mb-6">Horarios de {{ sala.nombre }}</h1>
+
+    <!-- FORMULARIO AGREGAR HORARIO -->
+    <form method="POST" action="/salas/{{ sala.id }}/horarios/nuevo" class="mb-6 bg-white p-4 rounded shadow">
+        <h2 class="text-xl font-semibold mb-3">Agregar nuevo horario</h2>
+
+        <label class="block mb-1">Hora inicio:</label>
+        <input type="time" name="hora_inicio" required class="border p-2 mb-3">
+
+        <label class="block mb-1">Hora fin:</label>
+        <input type="time" name="hora_fin" required class="border p-2 mb-3">
+
+        <button class="bg-blue-600 text-white px-4 py-2 rounded">Agregar</button>
+    </form>
+
+    <!-- LISTA DE HORARIOS -->
+    <h2 class="text-xl font-semibold mb-3">Horarios disponibles</h2>
+    <div class="bg-white shadow rounded p-4">
+        {% for h in horarios %}
+            <p class="mb-2">
+                {{ h.hora_inicio }} - {{ h.hora_fin }}
+            </p>
+        {% else %}
+            <p>No hay horarios definidos.</p>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

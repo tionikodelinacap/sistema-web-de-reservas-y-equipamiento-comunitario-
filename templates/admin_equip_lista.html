@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Equipamiento{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-8">
+
+  <h1 class="text-3xl font-bold mb-6">
+    Equipamiento – {{ residencia.nombre }}
+  </h1>
+
+  <a href="/admin/equipamiento/nuevo/{{ residencia.id }}"
+     class="bg-blue-600 text-white px-4 py-2 rounded mb-4 inline-block">
+    + Nuevo Equipamiento
+  </a>
+
+  {% if equipamiento %}
+  <div class="bg-white shadow rounded overflow-hidden mt-4">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-200">
+        <tr>
+          <th class="p-3 text-left">Nombre</th>
+          <th class="p-3">Total</th>
+          <th class="p-3">Mantención</th>
+          <th class="p-3 text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in equipamiento %}
+        <tr class="border-t">
+          <td class="p-3 font-semibold">{{ e.nombre }}</td>
+          <td class="p-3 text-center">{{ e.cantidad_total }}</td>
+          <td class="p-3 text-center">{{ e.cantidad_mantenimiento }}</td>
+          <td class="p-3 text-center space-x-2">
+
+            <!-- SUMAR -->
+            <a href="/admin/equipamiento/{{ e.id }}/sumar"
+               class="px-2 py-1 bg-green-600 text-white rounded text-xs">
+              +1
+            </a>
+
+            <!-- RESTAR -->
+            <a href="/admin/equipamiento/{{ e.id }}/restar"
+               class="px-2 py-1 bg-red-600 text-white rounded text-xs">
+              -1
+            </a>
+
+            <!-- MANTENCIÓN -->
+            <a href="/admin/equipamiento/{{ e.id }}/mantencion"
+               class="px-2 py-1 bg-yellow-500 text-white rounded text-xs">
+              🛠
+            </a>
+
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-gray-600 mt-6">No hay equipamiento en esta residencia.</p>
+  {% endif %}
+
+</div>
+{% endblock %}

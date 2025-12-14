@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Mantención Equipamiento{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto py-10 bg-white shadow rounded px-6">
+
+  <h1 class="text-2xl font-bold mb-4 text-blue-700">
+    Mantención: {{ equip.nombre }}
+  </h1>
+
+  <p class="mb-2">
+    <strong>Total:</strong> {{ equip.cantidad_total }}
+  </p>
+
+  <p class="mb-6">
+    <strong>En mantención:</strong> {{ equip.cantidad_mantenimiento }}
+  </p>
+
+  <div class="flex gap-4">
+    <form method="POST">
+      <input type="hidden" name="accion" value="sumar">
+      <button
+        class="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600">
+        + En mantención
+      </button>
+    </form>
+
+    <form method="POST">
+      <input type="hidden" name="accion" value="restar">
+      <button
+        class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+        - Quitar mantención
+      </button>
+    </form>
+  </div>
+
+  <a href="/equipamiento"
+     class="inline-block mt-6 text-blue-600 hover:underline">
+    ← Volver a equipamiento
+  </a>
+
+</div>
+{% endblock %}

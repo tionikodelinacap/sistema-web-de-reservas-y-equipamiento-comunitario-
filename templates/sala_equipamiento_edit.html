@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Editar equipamiento{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto py-6">
+    <h1 class="text-2xl font-bold mb-4">Editar cantidad: {{ item.nombre }}</h1>
+
+    <form method="POST">
+        <label class="block">Cantidad:</label>
+        <input type="number" name="cantidad" value="{{ item.cantidad }}" min="1"
+               class="w-full p-2 border rounded mb-4">
+
+        <button class="bg-blue-600 text-white px-3 py-2 rounded">Guardar</button>
+        <a href="{{ url_for('sala_equipamiento_list', sala_id=item.sala_id) }}" class="ml-3">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

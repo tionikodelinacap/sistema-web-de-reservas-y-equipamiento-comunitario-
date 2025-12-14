@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Mis Reservas{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-8 px-4">
+
+    <h1 class="text-3xl font-bold mb-6">
+        Hola {{ nombre }} 👋
+    </h1>
+
+    <!-- ========================= -->
+    <!-- RESERVAS ACTIVAS -->
+    <!-- ========================= -->
+    <h2 class="text-2xl font-semibold mb-4">📌 Reservas activas</h2>
+
+    {% if reservas_activas %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+            {% for r in reservas_activas %}
+            <div class="bg-white rounded-xl shadow p-5 border-l-4 border-blue-600">
+
+                <h3 class="text-xl font-bold mb-2">{{ r.sala }}</h3>
+
+                <p class="text-gray-700">
+                    📅 <strong>Fecha:</strong> {{ r.fecha }}
+                </p>
+
+                <p class="text-gray-700">
+                    ⏰ <strong>Horario:</strong> {{ r.hora_inicio }} - {{ r.hora_fin }}
+                </p>
+
+                <div class="mt-3">
+                    <strong>🧰 Equipamiento:</strong>
+                    {% if r.equipamiento %}
+                        <ul class="list-disc ml-6 text-gray-700">
+                            {% for e in r.equipamiento %}
+                            <li>{{ e.nombre }} ({{ e.cantidad }})</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-gray-500">Sin equipamiento</p>
+                    {% endif %}
+                </div>
+
+                <td class="p-3 text-center space-y-2">
+
+                    <!-- Ver detalles -->
+                    <a href="/reservas/{{ r.id }}/confirmacion"
+                    class="block text-blue-600 font-semibold underline">
+                    Ver detalles
+                    </a>
+
+                    <!-- Cancelar reserva -->
+                    {% if r.estado == 'confirmada' %}
+                    <form action="/reservas/{{ r.id }}/cancelar/confirmar"
+                        method="POST"
+                        onsubmit="return confirm('¿Estás seguro de cancelar esta reserva?');">
+
+                        <button type="submit"
+                                class="text-red-600 font-semibold hover:underline">
+                            Cancelar reserva
+                        </button>
+                    </form>
+                    {% endif %}
+
+                </td>
+
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-gray-600 mb-10">
+            No tienes reservas activas actualmente.
+        </p>
+    {% endif %}
+
+    <!-- ========================= -->
+    <!-- HISTORIAL (BLOQUE ÚNICO) -->
+    <!-- ========================= -->
+    <h2 class="text-2xl font-semibold mb-4">🕘 Historial de reservas</h2>
+
+    {% if historial %}
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-gray-100 text-gray-700 text-sm uppercase">
+                    <tr>
+                        <th class="p-3 text-left">Sala</th>
+                        <th class="p-3">Fecha</th>
+                        <th class="p-3">Horario</th>
+                        <th class="p-3">Estado</th>
+                        <th class="p-3 text-center">Detalles</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in historial %}
+                    <tr class="border-t hover:bg-gray-50">
+                        <td class="p-3 font-semibold">{{ r.sala }}</td>
+                        <td class="p-3 text-center">{{ r.fecha }}</td>
+                        <td class="p-3 text-center">
+                            {{ r.hora_inicio }} - {{ r.hora_fin }}
+                        </td>
+                        <td class="p-3 text-center">
+                            <span class="px-2 py-1 rounded text-sm
+                                {% if r.estado == 'confirmada' %}
+                                    bg-green-100 text-green-700
+                                {% elif r.estado == 'cancelada' %}
+                                    bg-red-100 text-red-700
+                                {% else %}
+                                    bg-gray-200 text-gray-700
+                                {% endif %}
+                            ">
+                                {{ r.estado }}
+                            </span>
+                        </td>
+                        <td class="p-3 text-center">
+                            <a href="/reservas/{{ r.id }}/confirmacion"
+                               class="text-blue-600 hover:underline">
+                                Ver
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-gray-600">
+            No tienes historial de reservas.
+        </p>
+    {% endif %}
+
+</div>
+{% endblock %}

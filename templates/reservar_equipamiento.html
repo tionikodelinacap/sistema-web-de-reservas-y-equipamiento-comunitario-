@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Seleccionar Equipamiento{% endblock %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+
+    <h1 class="text-2xl font-bold mb-4">Equipamiento para {{ sala.nombre }}</h1>
+
+    <p><strong>Fecha:</strong> {{ fecha }}</p>
+    <p><strong>Horario:</strong> {{ horario.hora_inicio }} - {{ horario.hora_fin }}</p>
+
+    <hr class="my-4">
+
+    <form action="/salas/{{ sala.id }}/confirmar" method="POST">
+
+        <input type="hidden" name="fecha" value="{{ fecha }}">
+        <input type="hidden" name="horario_id" value="{{ horario.id }}">
+
+        {% for item in equipamiento %}
+            <div class="mb-4">
+                <label class="block font-semibold">
+                    {{ item.nombre }} (Disponible: {{ item.cantidad }})
+                </label>
+                <input
+                    type="number"
+                    name="eq_{{ item.equipamiento_id }}"
+                    min="0"
+                    max="{{ item.cantidad }}"
+                    value="0"
+                    class="border p-2 w-24"
+                >
+            </div>
+        {% endfor %}
+
+        <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4">
+            Continuar
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex justify-center items-center min-h-screen">
+        <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+
+            <h2 class="text-2xl font-bold text-center mb-6 text-blue-600">Registro de Usuario</h2>
+
+            <!-- FORMULARIO -->
+            <form action="/registro" method="POST" onsubmit="return validarFormulario()" id="formRegistro">
+
+                <!-- Nombre -->
+                <label class="block mb-2 font-medium">Nombre completo</label>
+                <input type="text" name="nombre" required
+                       class="w-full p-2 border rounded mb-4">
+
+                <!-- Correo -->
+                <label class="block mb-2 font-medium">Correo electrónico</label>
+                <input type="email" name="correo" required
+                       class="w-full p-2 border rounded mb-4">
+
+                <!-- Teléfono (opcional) -->
+                <label class="block mb-2 font-medium">Teléfono (opcional)</label>
+                <input type="text" name="telefono"
+                       class="w-full p-2 border rounded mb-4">
+
+                <!-- Contraseña -->
+                <label class="block mb-2 font-medium">Contraseña</label>
+                <input type="password" name="password" required
+                       class="w-full p-2 border rounded mb-4">
+
+                <!-- Confirmar contraseña -->
+                <label class="block mb-2 font-medium">Confirmar contraseña</label>
+                <input type="password" name="password2" required
+                       class="w-full p-2 border rounded mb-4">
+
+                <!-- Error -->
+                <p id="errorMsg" class="text-red-600 mb-4 hidden">Las contraseñas no coinciden.</p>
+
+                <button type="submit"
+                        class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+                    Registrarse
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- VALIDACIONES FRONTEND -->
+    <script>
+        function validarFormulario() {
+            const pass = document.forms["formRegistro"]["password"].value;
+            const pass2 = document.forms["formRegistro"]["password2"].value;
+
+            if (pass !== pass2) {
+                document.getElementById("errorMsg").classList.remove("hidden");
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+</body>
+</html>

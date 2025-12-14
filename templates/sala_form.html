@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{% if sala %}Editar Sala{% else %}Nueva Sala{% endif %}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto py-8 px-4">
+    <h1 class="text-2xl font-bold mb-4">
+        {% if sala %}Editar Sala{% else %}Nueva Sala{% endif %}
+    </h1>
+
+    <form method="POST">
+
+        <!-- NOMBRE -->
+        <label class="block mb-2 font-semibold">Nombre</label>
+        <input name="nombre" required 
+               value="{{ sala.nombre if sala else '' }}"
+               class="w-full p-2 border rounded mb-4">
+
+        <!-- DESCRIPCIÓN -->
+        <label class="block mb-2 font-semibold">Descripción</label>
+        <textarea name="descripcion" class="w-full p-2 border rounded mb-4">
+            {{ sala.descripcion if sala else '' }}
+        </textarea>
+
+        <!-- CAPACIDAD -->
+        <label class="block mb-2 font-semibold">Capacidad</label>
+        <input type="number" min="1" name="capacidad" required
+               value="{{ sala.capacidad if sala else 1 }}"
+               class="w-full p-2 border rounded mb-4">
+
+        <!-- DIRECCIÓN -->
+        <label class="block mb-2 font-semibold">Dirección (opcional)</label>
+        <input name="direccion"
+               value="{{ sala.direccion if sala else '' }}"
+               class="w-full p-2 border rounded mb-4">
+
+        <!-- RESIDENCIA -->
+        <label class="block mb-2 font-semibold">Residencia</label>
+        <select name="residencia_id" class="border p-2 w-full rounded mb-6" required>
+            <option value="">Seleccione una residencia</option>
+            {% for r in residencias %}
+                <option value="{{ r.id }}"
+                    {% if sala and sala.residencia_id == r.id %}selected{% endif %}>
+                    {{ r.nombre }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <!-- BOTONES -->
+        <div class="flex space-x-2">
+            <button class="bg-blue-600 text-white px-4 py-2 rounded" type="submit">
+                {% if sala %}Guardar{% else %}Crear{% endif %}
+            </button>
+
+            <a href="{{ url_for('salas_list') }}" class="px-4 py-2 rounded border">
+                Cancelar
+            </a>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

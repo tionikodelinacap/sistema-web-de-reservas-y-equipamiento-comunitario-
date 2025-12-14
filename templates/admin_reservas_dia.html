@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Reservas del Día{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto bg-white p-6 shadow rounded">
+
+    <h1 class="text-2xl font-bold mb-4">Reservas del Día</h1>
+
+    <form method="POST" class="mb-6 flex gap-4 items-center">
+        <label class="font-semibold">Seleccionar fecha:</label>
+        <input type="date" name="fecha" value="{{ fecha }}" class="border p-2 rounded">
+        <button class="bg-blue-600 text-white px-4 py-2 rounded">
+            Ver Reservas
+        </button>
+    </form>
+
+    {% if reservas %}
+        <table class="w-full text-left border rounded">
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="p-3">Sala</th>
+                    <th class="p-3">Usuario</th>
+                    <th class="p-3">Horario</th>
+                    <th class="p-3">Equipamiento</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in reservas %}
+                <tr class="border-b">
+                    <td class="p-3">{{ r.sala }}</td>
+                    <td class="p-3">{{ r.usuario }}</td>
+                    <td class="p-3">{{ r.hora_inicio }} - {{ r.hora_fin }}</td>
+                    <td class="p-3">
+                        {% if r.equipamiento %}
+                            <ul>
+                                {% for e in r.equipamiento %}
+                                    <li>{{ e.nombre }} ({{ e.cantidad }})</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <span class="text-gray-500">Sin equipamiento</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <p class="text-gray-600">No hay reservas para esta fecha.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

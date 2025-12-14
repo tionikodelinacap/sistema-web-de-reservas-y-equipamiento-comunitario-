@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Equipamiento{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-8">
+
+  <h1 class="text-2xl font-bold mb-6">
+    Equipamiento – {{ residencia.nombre }}
+  </h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {% for e in equipamiento %}
+      <div class="bg-white p-5 rounded shadow">
+        <h2 class="font-semibold">{{ e.nombre }}</h2>
+        <p class="text-sm text-gray-600">{{ e.descripcion }}</p>
+        <p class="mt-2 text-sm">
+          Total: <strong>{{ e.cantidad_total }}</strong><br>
+          En mantención: <strong>{{ e.cantidad_mantenimiento }}</strong>
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}

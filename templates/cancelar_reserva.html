@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Cancelar Reserva{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto bg-white p-6 rounded shadow mt-10">
+
+    <h1 class="text-2xl font-bold mb-4 text-red-600">Cancelar Reserva</h1>
+
+    <p>¿Seguro que deseas cancelar la reserva?</p>
+
+    <p class="mt-4"><strong>Sala:</strong> {{ reserva.sala }}</p>
+    <p><strong>Fecha:</strong> {{ reserva.fecha }}</p>
+    <p><strong>Hora:</strong> {{ reserva.hora_inicio }} - {{ reserva.hora_fin }}</p>
+
+    <div class="mt-6 flex gap-4">
+        <form action="/reservas/{{ reserva.id }}/cancelar/confirmar" method="POST">
+            <button class="bg-red-600 text-white px-4 py-2 rounded">
+                Sí, cancelar
+            </button>
+        </form>
+
+        <a href="/usuario" class="bg-gray-300 px-4 py-2 rounded">Volver</a>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Equipamiento - Residencias{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto py-8">
+  <h1 class="text-3xl font-bold mb-6">
+    Comuna: {{ comuna.nombre }}
+  </h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {% for r in residencias %}
+      <a href="/admin/equipamiento/residencia/{{ r.id }}"
+         class="bg-white p-6 rounded shadow hover:bg-blue-50">
+        <h2 class="text-xl font-semibold">{{ r.nombre }}</h2>
+        <p class="text-gray-600 text-sm mt-2">Ver equipamiento</p>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

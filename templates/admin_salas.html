@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Salas - Admin{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+
+    <h1 class="text-2xl font-bold mb-4">Seleccionar Sala</h1>
+
+    <ul class="space-y-3">
+        {% for s in salas %}
+        <li class="bg-white p-4 rounded shadow flex justify-between items-center">
+            <span>{{ s.nombre }}</span>
+            <a href="/admin/salas/{{ s.id }}/reservas"
+               class="text-blue-600 font-semibold underline">
+               Ver reservas
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+
+</div>
+{% endblock %}

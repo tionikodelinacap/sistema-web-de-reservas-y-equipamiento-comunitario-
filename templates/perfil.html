@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Mi Perfil{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 shadow rounded">
+
+    <h1 class="text-3xl font-bold mb-6">Mi Perfil</h1>
+
+    <!-- Datos del usuario -->
+    <form action="/perfil/actualizar" method="POST" class="mb-10">
+        <label class="block font-semibold">Nombre</label>
+        <input type="text" name="nombre" value="{{ usuario.nombre }}"
+               class="w-full border p-2 rounded mb-4">
+
+        <label class="block font-semibold">Teléfono</label>
+        {{ usuario.telefono }}
+        <input type="text" name="telefono" value="{{ usuario.telefono }}"
+               class="w-full border p-2 rounded mb-4">
+
+        <button class="bg-blue-600 text-white px-4 py-2 rounded">
+            Actualizar datos
+        </button>
+    </form>
+
+    <!-- Cambiar contraseña -->
+    <h2 class="text-xl font-bold mb-2">Cambiar contraseña</h2>
+
+    <form action="/perfil/cambiar_password" method="POST">
+        <label class="block font-semibold">Contraseña actual</label>
+        <input type="password" name="password_actual"
+               class="w-full border p-2 rounded mb-4">
+
+        <label class="block font-semibold">Nueva contraseña</label>
+        <input type="password" name="password_nueva"
+               class="w-full border p-2 rounded mb-4">
+
+        <label class="block font-semibold">Confirmar nueva contraseña</label>
+        <input type="password" name="password_confirmar"
+               class="w-full border p-2 rounded mb-4">
+
+        <button class="bg-green-600 text-white px-4 py-2 rounded">
+            Cambiar contraseña
+        </button>
+    </form>
+
+</div>
+{% endblock %}

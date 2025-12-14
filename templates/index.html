@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}ReservWeb | Plataforma de Reservas{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-24">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold mb-6">
+      ReservWeb
+    </h1>
+
+    <p class="text-lg md:text-xl max-w-3xl mx-auto mb-8">
+      Plataforma moderna para la gestión de reservas de salas y equipamiento,
+      diseñada para centros comunitarios, instituciones y organizaciones.
+    </p>
+
+    <div class="flex justify-center gap-4">
+      <a href="{{ url_for('login') }}"
+         class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100">
+        Iniciar sesión
+      </a>
+
+      <a href="{{ url_for('registro') }}"
+         class="bg-blue-500 px-6 py-3 rounded-lg font-semibold hover:bg-blue-700">
+        Registrarse
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ OFRECEMOS -->
+<section class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-12 text-gray-800">
+      ¿Qué puedes hacer con ReservWeb?
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <div class="bg-gray-50 p-6 rounded-xl shadow hover:shadow-lg transition">
+        <h3 class="text-xl font-semibold text-blue-600 mb-3">
+          📅 Reservas inteligentes
+        </h3>
+        <p class="text-gray-600">
+          Visualiza disponibilidad por fecha y bloque horario,
+          evitando conflictos y reservas duplicadas.
+        </p>
+      </div>
+
+      <div class="bg-gray-50 p-6 rounded-xl shadow hover:shadow-lg transition">
+        <h3 class="text-xl font-semibold text-blue-600 mb-3">
+          🧰 Gestión de equipamiento
+        </h3>
+        <p class="text-gray-600">
+          Agrega proyectores, notebooks, parlantes y más,
+          con control de stock y mantenimiento.
+        </p>
+      </div>
+
+      <div class="bg-gray-50 p-6 rounded-xl shadow hover:shadow-lg transition">
+        <h3 class="text-xl font-semibold text-blue-600 mb-3">
+          🛠 Panel administrador
+        </h3>
+        <p class="text-gray-600">
+          Administra salas, residencias, usuarios,
+          ubicaciones y reportes desde un solo lugar.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="py-20 bg-gray-100">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">
+      ¿Cómo funciona?
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+
+      <div>
+        <div class="text-4xl mb-3">👤</div>
+        <h4 class="font-semibold mb-2">Regístrate</h4>
+        <p class="text-gray-600 text-sm">
+          Crea tu cuenta en segundos.
+        </p>
+      </div>
+
+      <div>
+        <div class="text-4xl mb-3">🏢</div>
+        <h4 class="font-semibold mb-2">Elige ubicación</h4>
+        <p class="text-gray-600 text-sm">
+          Región, comuna y residencia.
+        </p>
+      </div>
+
+      <div>
+        <div class="text-4xl mb-3">⏰</div>
+        <h4 class="font-semibold mb-2">Selecciona horario</h4>
+        <p class="text-gray-600 text-sm">
+          Solo bloques disponibles.
+        </p>
+      </div>
+
+      <div>
+        <div class="text-4xl mb-3">✅</div>
+        <h4 class="font-semibold mb-2">Confirma</h4>
+        <p class="text-gray-600 text-sm">
+          Reserva segura y notificada.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-gray-300 py-10">
+  <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+    <div>
+      <h3 class="text-lg font-semibold text-white mb-2">ReservWeb</h3>
+      <p class="text-sm">
+        Sistema de reservas de salas y equipamiento
+        para gestión comunitaria y organizacional.
+      </p>
+    </div>
+
+    <div>
+      <h4 class="font-semibold text-white mb-2">Enlaces</h4>
+      <ul class="space-y-1 text-sm">
+        <li><a href="{{ url_for('login') }}" class="hover:text-white">Iniciar sesión</a></li>
+        <li><a href="{{ url_for('registro') }}" class="hover:text-white">Registro</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-semibold text-white mb-2">Información</h4>
+      <p class="text-sm">
+        © 2025 ReservWeb<br>
+        Proyecto de sistema de reservas
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+{% endblock %}

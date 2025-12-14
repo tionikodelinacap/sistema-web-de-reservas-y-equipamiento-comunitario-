@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-6 shadow rounded">
+    <h1 class="text-2xl font-bold mb-4">Regiones</h1>
+    <ul class="space-y-2">
+    {% for r in regiones %}
+        <li>
+            <a href="/admin/ubicacion/region/{{ r.id }}" 
+               class="text-blue-600 font-semibold hover:underline">
+                {{ r.nombre }}
+            </a>
+        </li>
+    {% endfor %}
+    </ul>
+</div>
+{% endblock %}

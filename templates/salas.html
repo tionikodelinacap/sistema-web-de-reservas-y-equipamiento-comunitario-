@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Salas Disponibles{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto py-8">
+
+    <h1 class="text-3xl font-bold mb-6">Salas disponibles</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% for sala in salas %}
+            <div class="bg-white p-6 rounded shadow">
+
+                <h2 class="text-xl font-bold mb-2">{{ sala.nombre }}</h2>
+                <p class="text-gray-700 mb-2">{{ sala.descripcion }}</p>
+                <p class="text-gray-800 font-semibold mb-4">
+                    Capacidad: {{ sala.capacidad }}
+                </p>
+
+                <!-- BOTÓN RESERVAR (solo usuarios logueados) -->
+                {% if session.get("user_id") %}
+                    <a href="/salas/{{ sala.id }}/reservar"
+                       class="bg-blue-600 text-white px-4 py-2 rounded inline-block">
+                        Reservar
+                    </a>
+                {% else %}
+                    <a href="/login" class="text-blue-600 underline">
+                        Inicia sesión para reservar
+                    </a>
+                {% endif %}
+
+                <!-- BOTÓN SOLO ADMIN -->
+                {% if session.get("rol") == "admin" %}
+                {% if sala.activo == 1 %}
+                    <a href="/salas/{{ sala.id }}/editar" class="text-yellow-600 underline">Editar</a>
+
+                    <form action="/salas/{{ sala.id }}/eliminar" method="POST" style="display:inline;">
+                        <button class="text-red-600 underline ml-3">Desactivar</button>
+                    </form>
+
+                {% else %}
+                    <form action="/salas/{{ sala.id }}/activar" method="POST" style="display:inline;">
+                        <button class="text-green-600 underline ml-3">Activar</button>
+                    </form>
+                {% endif %}
+            {% endif %}
+
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

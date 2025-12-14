@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Reserva confirmada{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-8 mt-8 rounded shadow">
+
+    <h1 class="text-3xl font-bold text-green-600 mb-4">
+        ¡Reserva confirmada!
+    </h1>
+
+    <p class="text-lg mb-4">
+        Gracias <strong>{{ reserva.usuario }}</strong> por reservar con nosotros.
+    </p>
+
+    <div class="bg-gray-100 p-4 rounded mb-6">
+        <p><strong>Sala:</strong> {{ reserva.sala }}</p>
+        <p><strong>Fecha:</strong> {{ reserva.fecha }}</p>
+        <p><strong>Hora:</strong> {{ reserva.hora_inicio }} - {{ reserva.hora_fin }}</p>
+        <p>
+            <strong>Estado:</strong>
+            <span class="font-semibold text-blue-600">
+                {{ reserva.estado|capitalize }}
+            </span>
+        </p>
+    </div>
+
+    <h2 class="text-xl font-bold mt-6 mb-2">
+        Equipamiento reservado
+    </h2>
+
+    <ul class="list-disc ml-6 mb-6">
+        {% if equipamiento %}
+            {% for item in equipamiento %}
+                <li>{{ item.nombre }} ({{ item.cantidad }})</li>
+            {% endfor %}
+        {% else %}
+            <li>No se solicitó equipamiento adicional.</li>
+        {% endif %}
+    </ul>
+
+    <!-- ACCIONES -->
+    <div class="flex gap-4 mt-6">
+
+        <a href="/usuario"
+           class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded">
+            Volver a mis reservas
+        </a>
+
+        {% if reserva.estado == 'confirmada' %}
+        <a href="/reservas/{{ reserva.id }}/cancelar"
+           class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded"
+           onclick="return confirm('¿Estás seguro de que deseas cancelar esta reserva?');">
+            Cancelar reserva
+        </a>
+        {% endif %}
+
+    </div>
+
+    <p class="text-sm text-gray-500 mt-6">
+        * Las reservas solo pueden cancelarse con al menos 1 hora de anticipación.
+    </p>
+
+</div>
+{% endblock %}

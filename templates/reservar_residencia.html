@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-6">
+    Reservar en {{ comuna.nombre }}
+</h1>
+
+{% for r in residencias %}
+<div class="bg-white p-4 mb-4 rounded shadow">
+
+    <h2 class="text-xl font-semibold">{{ r.nombre }}</h2>
+    <p class="text-gray-600 mb-2">{{ r.direccion }}</p>
+
+    {% if r.salas %}
+        <ul class="space-y-2">
+        {% for s in r.salas %}
+            <li class="flex justify-between items-center">
+                <span>
+                    {{ s.nombre }} (capacidad {{ s.capacidad }})
+                </span>
+                <a href="/salas/{{ s.id }}/reservar"
+                   class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">
+                    Reservar
+                </a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-gray-500">No hay salas disponibles</p>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+{% endblock %}

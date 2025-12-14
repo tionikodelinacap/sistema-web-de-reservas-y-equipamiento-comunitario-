@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white p-6 shadow rounded">
+
+    <h1 class="text-2xl font-bold mb-4">
+        Residencias en {{ comuna.nombre }}
+    </h1>
+
+    <a href="/admin/residencias/nueva/{{ comuna.id }}" 
+       class="bg-blue-600 text-white px-4 py-2 rounded mb-4 inline-block">
+        ➕ Nueva residencia
+    </a>
+
+    {% for r in residencias %}
+    <div class="border p-4 rounded mb-6">
+        <h2 class="font-bold text-lg">{{ r.nombre }}</h2>
+        <p class="text-gray-600">{{ r.direccion }}</p>
+
+        <h3 class="mt-3 font-semibold">Salas disponibles:</h3>
+        <ul class="list-disc ml-6">
+            {% if r.salas %}
+                {% for s in r.salas %}
+                <li>{{ s.nombre }} (Capacidad: {{ s.capacidad }})</li>
+                {% endfor %}
+            {% else %}
+                <li class="text-gray-500">No hay salas registradas.</li>
+            {% endif %}
+        </ul>
+
+        <a href="/admin/salas/nueva/{{ r.id }}" 
+           class="text-blue-600 mt-2 inline-block hover:underline">
+            ➕ Agregar sala a esta residencia
+        </a>
+    </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

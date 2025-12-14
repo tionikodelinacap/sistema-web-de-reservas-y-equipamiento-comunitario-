@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Reserva Confirmada{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-8 shadow rounded">
+
+    <h1 class="text-2xl font-bold mb-4">Reserva Confirmada</h1>
+
+    <p><strong>Sala:</strong> {{ reserva.sala }}</p>
+    <p><strong>Fecha:</strong> {{ reserva.fecha }}</p>
+    <p><strong>Horario:</strong> {{ reserva.hora_inicio }} - {{ reserva.hora_fin }}</p>
+
+    <hr class="my-4">
+
+    <h2 class="text-xl font-semibold mb-2">Equipamiento reservado</h2>
+
+    {% if equipamiento and equipamiento|length > 0 %}
+        <ul class="list-disc ml-6">
+        {% for item in equipamiento %}
+            <li>{{ item.nombre }} — {{ item.cantidad }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No se solicitó equipamiento.</p>
+    {% endif %}
+
+</div>
+{% endblock %}
